@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Domine novas habilidades com o curso online mais completo. Aulas práticas, certificado e suporte." />
+  <title>Curso Online — Transforme sua carreira</title>
+  <!-- Fontes: legibilidade e identidade visual moderna -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configuração do Tailwind: paleta e animações customizadas
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+            display: ['Outfit', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            },
+            ink: {
+              950: '#0a0f1a',
+              900: '#111827',
+            },
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.7s ease-out forwards',
+            'float': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0)' },
+              '50%': { transform: 'translateY(-12px)' },
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <!-- Utilitários que o CDN não cobre: grid de fundo e balanceamento de texto -->
+  <style>
+    .text-balance {
+      text-wrap: balance;
+    }
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-800 bg-slate-50">
+  <!-- Barra de navegação fixa -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink-950/85 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6" aria-label="Principal">
+      <a href="#" class="font-display text-lg font-bold tracking-tight text-white">
+        Curso<span class="text-sky-400">Pro</span>
+      </a>
+      <!-- Links desktop -->
+      <div class="hidden items-center gap-8 md:flex">
+        <a href="#conteudo" class="text-sm font-medium text-slate-300 transition hover:text-white">Conteúdo</a>
+        <a href="#beneficios" class="text-sm font-medium text-slate-300 transition hover:text-white">Benefícios</a>
+        <a href="#depoimentos" class="text-sm font-medium text-slate-300 transition hover:text-white">Depoimentos</a>
+        <a href="#preco" class="text-sm font-medium text-slate-300 transition hover:text-white">Investimento</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#preco" class="hidden rounded-full bg-sky-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-500/25 transition hover:bg-sky-400 sm:inline-flex">
+          Inscrever-se
+        </a>
+        <!-- Botão menu mobile -->
+        <button
+          type="button"
+          id="menu-toggle"
+          class="inline-flex items-center justify-center rounded-lg border border-white/15 p-2 text-white md:hidden"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Abrir menu"
+        >
+          <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <!-- Painel menu mobile (expandido via JS) -->
+    <div id="mobile-menu" class="hidden border-t border-white/10 bg-ink-950 px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-3">
+        <a href="#conteudo" class="rounded-lg px-3 py-2 text-slate-200 hover:bg-white/5">Conteúdo</a>
+        <a href="#beneficios" class="rounded-lg px-3 py-2 text-slate-200 hover:bg-white/5">Benefícios</a>
+        <a href="#depoimentos" class="rounded-lg px-3 py-2 text-slate-200 hover:bg-white/5">Depoimentos</a>
+        <a href="#preco" class="rounded-lg px-3 py-2 text-slate-200 hover:bg-white/5">Investimento</a>
+        <a href="#preco" class="mt-2 rounded-full bg-sky-500 py-3 text-center font-semibold text-white">Inscrever-se</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero: proposta de valor e CTA principal -->
+    <section class="relative overflow-hidden bg-ink-950 pt-28 pb-20 sm:pt-32 sm:pb-28">
+      <div class="absolute inset-0 bg-grid opacity-40" aria-hidden="true"></div>
+      <div class="absolute -left-40 top-20 h-96 w-96 rounded-full bg-sky-600/30 blur-[100px]" aria-hidden="true"></div>
+      <div class="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-violet-600/25 blur-[90px]" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+          <div class="animate-fade-up opacity-0 [animation-delay:0.1s]">
+            <p class="mb-4 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium uppercase tracking-wider text-sky-300">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              Novas vagas abertas
+            </p>
+            <h1 class="font-display text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-[3.25rem] text-balance">
+              Aprenda no seu ritmo e <span class="bg-gradient-to-r from-sky-400 to-cyan-300 bg-clip-text text-transparent">destaque-se no mercado</span>
+            </h1>
+            <p class="mt-6 max-w-xl text-lg leading-relaxed text-slate-400">
+              Curso 100% online com projetos reais, mentoria em grupo e certificado reconhecido. Do zero ao portfólio em semanas, não em anos.
+            </p>
+            <div class="mt-10 flex flex-wrap items-center gap-4">
+              <a href="#preco" class="inline-flex items-center justify-center rounded-full bg-sky-500 px-8 py-4 text-base font-semibold text-white shadow-xl shadow-sky-500/30 transition hover:bg-sky-400">
+                Quero começar agora
+              </a>
+              <a href="#conteudo" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition hover:text-white">
+                Ver o programa
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+              </a>
+            </div>
+            <dl class="mt-14 grid grid-cols-3 gap-6 border-t border-white/10 pt-10 sm:gap-10">
+              <div>
+                <dt class="text-2xl font-bold tabular-nums text-white sm:text-3xl">12k+</dt>
+                <dd class="mt-1 text-xs text-slate-500 sm:text-sm">Alunos formados</dd>
+              </div>
+              <div>
+                <dt class="text-2xl font-bold tabular-nums text-white sm:text-3xl">4,9</dt>
+                <dd class="mt-1 text-xs text-slate-500 sm:text-sm">Avaliação média</dd>
+              </div>
+              <div>
+                <dt class="text-2xl font-bold tabular-nums text-white sm:text-3xl">40h</dt>
+                <dd class="mt-1 text-xs text-slate-500 sm:text-sm">De conteúdo</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Card visual do curso -->
+          <div class="relative animate-fade-up opacity-0 [animation-delay:0.25s] lg:justify-self-end">
+            <div class="animate-float relative mx-auto max-w-md rounded-2xl border border-white/10 bg-gradient-to-br from-white/10 to-white/5 p-1 shadow-2xl backdrop-blur-sm">
+              <div class="rounded-xl bg-ink-900/90 p-6 sm:p-8">
+                <div class="flex items-start justify-between gap-4">
+                  <div>
+                    <p class="text-xs font-medium uppercase tracking-wider text-sky-400">Módulo em destaque</p>
+                    <h2 class="mt-2 font-display text-xl font-bold text-white">Projeto integrador</h2>
+                  </div>
+                  <span class="rounded-lg bg-emerald-500/20 px-2.5 py-1 text-xs font-semibold text-emerald-300">Ao vivo</span>
+                </div>
+                <div class="mt-6 space-y-3">
+                  <div class="flex items-center gap-3 rounded-lg bg-white/5 p-3">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-500/20 text-sky-300">
+                      <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" /></svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <p class="truncate text-sm font-medium text-white">Fundamentos e boas práticas</p>
+                      <p class="text-xs text-slate-500">Aula 3 · 24 min</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 rounded-lg border border-sky-500/30 bg-sky-500/10 p-3">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sky-500 text-white">
+                      <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" /></svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <p class="truncate text-sm font-medium text-white">Construindo seu primeiro projeto</p>
+                      <p class="text-xs text-sky-200/80">Concluída · 42 min</p>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 rounded-lg bg-white/5 p-3 opacity-60">
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-slate-400">
+                      <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" /></svg>
+                    </span>
+                    <div class="min-w-0 flex-1">
+                      <p class="truncate text-sm font-medium text-slate-300">Deploy e portfólio</p>
+                      <p class="text-xs text-slate-500">Em breve</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-6 flex items-center justify-between border-t border-white/10 pt-6">
+                  <div class="flex -space-x-2">
+                    <img class="h-8 w-8 rounded-full border-2 border-ink-900 object-cover" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop" alt="" width="32" height="32" />
+                    <img class="h-8 w-8 rounded-full border-2 border-ink-900 object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop" alt="" width="32" height="32" />
+                    <img class="h-8 w-8 rounded-full border-2 border-ink-900 object-cover" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&h=64&fit=crop" alt="" width="32" height="32" />
+                    <span class="flex h-8 w-8 items-center justify-center rounded-full border-2 border-ink-900 bg-slate-700 text-[10px] font-medium text-white">+2k</span>
+                  </div>
+                  <p class="text-xs text-slate-500">Turma ao vivo toda semana</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Logos / confiança (placeholders de marcas) -->
+    <section class="border-y border-slate-200 bg-white py-10" aria-label="Empresas">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <p class="text-center text-xs font-semibold uppercase tracking-widest text-slate-400">Quem confia no método</p>
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6 opacity-60 grayscale">
+          <span class="font-display text-xl font-bold text-slate-700">Nexa</span>
+          <span class="font-display text-xl font-bold text-slate-700">Orbital</span>
+          <span class="font-display text-xl font-bold text-slate-700">Vértice</span>
+          <span class="font-display text-xl font-bold text-slate-700">Fluxo</span>
+          <span class="font-display text-xl font-bold text-slate-700">Atlas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section id="beneficios" class="scroll-mt-24 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mx-auto max-w-2xl text-center">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">Por que este curso funciona</h2>
+          <p class="mt-4 text-lg text-slate-600">Menos teoria solta e mais prática guiada. Você acompanha um roadmap claro até o resultado.</p>
+        </div>
+        <ul class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <li class="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:border-sky-200 hover:shadow-md">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-sky-100 text-sky-600">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-semibold text-ink-900">Aulas objetivas</h3>
+            <p class="mt-3 text-slate-600">Vídeos curtos e exercícios após cada bloco para fixar o que importa no dia a dia.</p>
+          </li>
+          <li class="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:border-sky-200 hover:shadow-md">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-violet-100 text-violet-600">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-semibold text-ink-900">Comunidade ativa</h3>
+            <p class="mt-3 text-slate-600">Tire dúvidas em grupo e veja projetos de colegas para manter a motivação alta.</p>
+          </li>
+          <li class="group rounded-2xl border border-slate-200 bg-white p-8 shadow-sm transition hover:border-sky-200 hover:shadow-md sm:col-span-2 lg:col-span-1">
+            <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-100 text-emerald-600">
+              <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" /></svg>
+            </div>
+            <h3 class="mt-6 font-display text-xl font-semibold text-ink-900">Certificado</h3>
+            <p class="mt-3 text-slate-600">Comprove suas horas e publique no LinkedIn com destaque para recrutadores.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Conteúdo do curso -->
+    <section id="conteudo" class="scroll-mt-24 border-t border-slate-200 bg-slate-100/80 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="grid gap-12 lg:grid-cols-2 lg:items-start">
+          <div>
+            <h2 class="font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">O que você vai dominar</h2>
+            <p class="mt-4 text-lg text-slate-600">Um programa em 6 módulos, do planejamento à entrega. Cada etapa prepara o terreno para a próxima.</p>
+            <ul class="mt-8 space-y-4">
+              <li class="flex gap-3">
+                <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-500 text-xs font-bold text-white">1</span>
+                <div>
+                  <p class="font-semibold text-ink-900">Fundamentos e ambiente</p>
+                  <p class="text-sm text-slate-600">Configuração, boas práticas e primeiros passos com segurança.</p>
+                </div>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-500 text-xs font-bold text-white">2</span>
+                <div>
+                  <p class="font-semibold text-ink-900">Construção do projeto base</p>
+                  <p class="text-sm text-slate-600">Estrutura reutilizável e padrões que profissionais usam no mercado.</p>
+                </div>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-500 text-xs font-bold text-white">3</span>
+                <div>
+                  <p class="font-semibold text-ink-900">Recursos avançados</p>
+                  <p class="text-sm text-slate-600">Performance, acessibilidade e organização do código em equipe.</p>
+                </div>
+              </li>
+              <li class="flex gap-3">
+                <span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-slate-300 text-xs font-bold text-slate-700">4</span>
+                <div>
+                  <p class="font-semibold text-slate-700">Integração e deploy</p>
+                  <p class="text-sm text-slate-600">Colocar no ar, domínio, HTTPS e monitoração básica.</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+          <!-- Accordion de módulos (interativo via JS) -->
+          <div class="rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
+            <h3 class="sr-only">Módulos do curso</h3>
+            <div class="divide-y divide-slate-100" id="module-accordion">
+              <button type="button" class="accordion-trigger flex w-full items-center justify-between gap-4 rounded-xl px-4 py-4 text-left font-semibold text-ink-900 hover:bg-slate-50" data-open="true" aria-expanded="true">
+                Módulo 1 — Boas-vindas e setup
+                <svg class="h-5 w-5 shrink-0 rotate-180 text-slate-400 transition-transform" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z" /></svg>
+              </button>
+              <div class="accordion-panel px-4 pb-4 text-sm text-slate-600" data-panel>
+                Checklist de ferramentas, organização de pastas e como aproveitar melhor cada aula.
+              </div>
+              <button type="button" class="accordion-trigger flex w-full items-center justify-between gap-4 rounded-xl px-4 py-4 text-left font-semibold text-ink-900 hover:bg-slate-50" aria-expanded="false">
+                Módulo 2 — Primeiro projeto guiado
+                <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z" /></svg>
+              </button>
+              <div class="accordion-panel hidden px-4 pb-4 text-sm text-slate-600" data-panel>
+                Linha do tempo do projeto, entregas parciais e feedback para evoluir rápido.
+              </div>
+              <button type="button" class="accordion-trigger flex w-full items-center justify-between gap-4 rounded-xl px-4 py-4 text-left font-semibold text-ink-900 hover:bg-slate-50" aria-expanded="false">
+                Módulo 3 — Aprofundamento e portfólio
+                <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z" /></svg>
+              </button>
+              <div class="accordion-panel hidden px-4 pb-4 text-sm text-slate-600" data-panel>
+                Refino visual, documentação e como apresentar o trabalho em entrevistas.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Depoimentos -->
+    <section id="depoimentos" class="scroll-mt-24 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <h2 class="text-center font-display text-3xl font-bold tracking-tight text-ink-900 sm:text-4xl">O que dizem os alunos</h2>
+        <p class="mx-auto mt-4 max-w-2xl text-center text-lg text-slate-600">Resultados reais de quem aplicou o método no dia a dia.</p>
+        <div class="mt-14 grid gap-8 md:grid-cols-3">
+          <figure class="flex flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+            <div class="flex gap-1 text-amber-400" aria-label="5 de 5 estrelas">
+              ★★★★★
+            </div>
+            <blockquote class="mt-4 flex-1 text-slate-700">
+              <p>“Consegui minha primeira vaga em 4 meses. O foco em projeto fez toda a diferença no meu portfólio.”</p>
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <img class="h-11 w-11 rounded-full object-cover" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=88&h=88&fit=crop" alt="Foto de Rafael" width="44" height="44" />
+              <div>
+                <cite class="not-italic font-semibold text-ink-900">Rafael M.</cite>
+                <p class="text-sm text-slate-500">Desenvolvedor</p>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="flex flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm ring-2 ring-sky-500/20">
+            <div class="flex gap-1 text-amber-400" aria-label="5 de 5 estrelas">★★★★★</div>
+            <blockquote class="mt-4 flex-1 text-slate-700">
+              <p>“A comunidade é muito ativa. Sempre tinha alguém para ajudar quando travava em algum detalhe.”</p>
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <img class="h-11 w-11 rounded-full object-cover" src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=88&h=88&fit=crop" alt="Foto de Camila" width="44" height="44" />
+              <div>
+                <cite class="not-italic font-semibold text-ink-900">Camila S.</cite>
+                <p class="text-sm text-slate-500">Product Designer</p>
+              </div>
+            </figcaption>
+          </figure>
+          <figure class="flex flex-col rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+            <div class="flex gap-1 text-amber-400" aria-label="5 de 5 estrelas">★★★★★</div>
+            <blockquote class="mt-4 flex-1 text-slate-700">
+              <p>“Material atualizado e professor didático. Recomendo para quem quer sair do tutorial infinito.”</p>
+            </blockquote>
+            <figcaption class="mt-6 flex items-center gap-3">
+              <img class="h-11 w-11 rounded-full object-cover" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=88&h=88&fit=crop" alt="Foto de Bruno" width="44" height="44" />
+              <div>
+                <cite class="not-italic font-semibold text-ink-900">Bruno L.</cite>
+                <p class="text-sm text-slate-500">Freelancer</p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Preço / CTA -->
+    <section id="preco" class="scroll-mt-24 bg-ink-950 py-20 sm:py-28">
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="mx-auto max-w-xl text-center">
+          <h2 class="font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">Invista na sua carreira hoje</h2>
+          <p class="mt-4 text-lg text-slate-400">Acesso completo por 12 meses, atualizações incluídas e garantia de 7 dias.</p>
+        </div>
+        <div class="mx-auto mt-12 max-w-lg">
+          <div class="rounded-3xl border border-white/10 bg-gradient-to-b from-white/10 to-white/5 p-8 shadow-2xl backdrop-blur-sm sm:p-10">
+            <div class="flex items-baseline justify-center gap-2">
+              <span class="font-display text-5xl font-bold text-white">R$ 497</span>
+              <span class="text-slate-400">ou 12x de R$ 49,70</span>
+            </div>
+            <ul class="mt-8 space-y-4 text-slate-300">
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                40+ horas de conteúdo em vídeo
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Projetos práticos e modelos editáveis
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Encontros ao vivo toda semana
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                Certificado e comunidade no Discord
+              </li>
+            </ul>
+            <a href="#" class="mt-10 flex w-full items-center justify-center rounded-full bg-sky-500 py-4 text-base font-semibold text-white shadow-lg shadow-sky-500/30 transition hover:bg-sky-400">
+              Garantir minha vaga
+            </a>
+            <p class="mt-4 text-center text-xs text-slate-500">Pagamento seguro · Nota fiscal · Cancele em até 7 dias</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="border-t border-slate-200 py-20 sm:py-28">
+      <div class="mx-auto max-w-3xl px-4 sm:px-6">
+        <h2 class="text-center font-display text-3xl font-bold text-ink-900">Perguntas frequentes</h2>
+        <dl class="mt-12 space-y-4" id="faq-list">
+          <div class="rounded-xl border border-slate-200 bg-white">
+            <dt>
+              <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-ink-900" aria-expanded="true">
+                Preciso de experiência prévia?
+                <svg class="h-5 w-5 shrink-0 rotate-180 text-slate-400 transition-transform" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z" /></svg>
+              </button>
+            </dt>
+            <dd class="faq-answer border-t border-slate-100 px-5 pb-4 pt-0 text-slate-600">
+              <p class="pt-4">Não. O curso começa do básico e avança com exercícios progressivos. Se você já tem alguma base, pode acelerar os primeiros módulos.</p>
+            </dd>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white">
+            <dt>
+              <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-ink-900" aria-expanded="false">
+                Por quanto tempo tenho acesso?
+                <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z" /></svg>
+              </button>
+            </dt>
+            <dd class="faq-answer hidden border-t border-slate-100 px-5 pb-4 text-slate-600">
+              <p class="pt-4">12 meses de acesso com possibilidade de renovação com desconto para alunos.</p>
+            </dd>
+          </div>
+          <div class="rounded-xl border border-slate-200 bg-white">
+            <dt>
+              <button type="button" class="faq-trigger flex w-full items-center justify-between gap-4 px-5 py-4 text-left font-semibold text-ink-900" aria-expanded="false">
+                Como funciona a garantia?
+                <svg class="h-5 w-5 shrink-0 text-slate-400 transition-transform" aria-hidden="true"><path fill="currentColor" d="M7 10l5 5 5-5z" /></svg>
+              </button>
+            </dt>
+            <dd class="faq-answer hidden border-t border-slate-100 px-5 pb-4 text-slate-600">
+              <p class="pt-4">Se em 7 dias você sentir que o curso não é para você, devolvemos 100% do valor sem burocracia.</p>
+            </dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white py-12">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="flex flex-col items-center justify-between gap-6 sm:flex-row">
+        <p class="font-display text-lg font-bold text-ink-900">Curso<span class="text-sky-500">Pro</span></p>
+        <nav class="flex flex-wrap justify-center gap-6 text-sm text-slate-600" aria-label="Rodapé">
+          <a href="#" class="hover:text-ink-900">Termos</a>
+          <a href="#" class="hover:text-ink-900">Privacidade</a>
+          <a href="#" class="hover:text-ink-900">Contato</a>
+        </nav>
+      </div>
+      <p class="mt-8 text-center text-sm text-slate-500">© 2026 CursoPro. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
